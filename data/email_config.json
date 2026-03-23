@@ -1,0 +1,12 @@
+{
+    "enabled": true,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "use_tls": true,
+    "username": "your_email@gmail.com",
+    "password": "your_app_password",
+    "sender_email": "your_email@gmail.com",
+    "receiver_emails": ["your_email@gmail.com"],
+    "alert_levels": ["critical", "high", "medium"],
+    "daily_report_time": "18:00"
+}

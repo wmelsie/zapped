@@ -1,0 +1,63 @@
+{
+  "hashes": {
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "Empty file (example)",
+    "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3": "Test SHA-1 hash",
+    "900150983cd24fb0d6963f7d28e17f72": "Test MD5 hash",
+    "44d88612fea8a8f36de82e1278abb02f": "EICAR test file (MD5)",
+    "3395856ce81f2b7382dee72602f798b642f14140": "EICAR test file (SHA-1)",
+    "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": "EICAR test file (SHA-256)"
+  },
+  "strings": [
+    "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*",
+    "malware.exe",
+    "ransomware",
+    "trojan",
+    "backdoor",
+    "keylogger",
+    "spyware",
+    "virus",
+    "worm",
+    "rootkit",
+    "exploit",
+    "payload",
+    "injector",
+    "botnet",
+    "cryptojacking",
+    "powershell -e",
+    "cmd /c",
+    "cmd.exe /c",
+    "wscript.shell",
+    "shell.application",
+    "regsvr32",
+    "rundll32",
+    "mshta",
+    "certutil",
+    "bitsadmin"
+  ],
+  "ips": [
+    "192.0.2.1",
+    "203.0.113.1",
+    "198.51.100.1",
+    "10.0.0.1"
+  ],
+  "domains": [
+    "malicious.com",
+    "evil-domain.net",
+    "phishing-site.org",
+    "botnet-ctrl.com",
+    "malware.exe",
+    "virus.sys"
+  ],
+  "patterns": [
+    "MZ",
+    "PE\\0\\0",
+    "This program cannot be run in DOS mode",
+    "<script>",
+    "javascript:",
+    "eval(",
+    "base64_decode",
+    "document.write",
+    "window.location",
+    "ActiveXObject"
+  ]
+}

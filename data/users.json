@@ -1,0 +1,29 @@
+{
+  "admin": {
+    "username": "admin",
+    "password_hash": "14027b34749d9c93c1044428e8e4d09079b32f6b8722666e0cf347cac0301bf1",
+    "role": "Administrator",
+    "full_name": "System Administrator",
+    "email": "admin@zapped.local",
+    "avatar": "\ud83d\udc51",
+    "color": "#8B0000"
+  },
+  "analyst": {
+    "username": "analyst",
+    "password_hash": "4852180f25e58c39e7af24d0b713440179fe9f6ee96904494683046ff65dfbd6",
+    "role": "Security Analyst",
+    "full_name": "Security Analyst",
+    "email": "analyst@zapped.local",
+    "avatar": "\ud83d\udd12",
+    "color": "#FFA500"
+  },
+  "monitor": {
+    "username": "monitor",
+    "password_hash": "9b9252977728b1342a0744e8c9efc0bf21936d337a2ff868ed04ac158b4bf991",
+    "role": "Monitor",
+    "full_name": "System Monitor",
+    "email": "monitor@zapped.local",
+    "avatar": "\ud83d\udc64",
+    "color": "#17a2b8"
+  }
+}

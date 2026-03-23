@@ -1,0 +1,55 @@
+2026-01-22 18:13:33,677 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:13:36,896 - ERROR - Authentication failed: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 5b1f17b1804b1-48042c1011esm56119425e9.6 - gsmtp')
+2026-01-22 18:13:58,457 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:14:00,918 - ERROR - Authentication failed: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 5b1f17b1804b1-4804703b90bsm88326585e9.6 - gsmtp')
+2026-01-22 18:20:58,590 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:21:09,761 - INFO - SMTP connection test successful
+2026-01-22 18:28:17,513 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:28:30,441 - INFO - SMTP connection test successful
+2026-01-22 18:29:07,342 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:29:13,145 - INFO - SMTP connection test successful
+2026-01-22 18:42:35,243 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:42:40,325 - INFO - SMTP connection test successful
+2026-01-22 18:54:04,910 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 18:54:10,085 - INFO - SMTP connection test successful
+2026-01-22 19:00:16,387 - INFO - Testing connection to smtp.gmail.com:587
+2026-01-22 19:00:21,017 - INFO - SMTP connection test successful
+2026-02-01 22:16:59,193 - INFO - Testing connection to smtp.gmail.com:587
+2026-02-01 22:16:59,194 - INFO - Testing connection to smtp.gmail.com:587
+2026-02-01 22:17:01,381 - INFO - SMTP connection test successful
+2026-02-01 22:17:03,327 - INFO - SMTP connection test successful
+2026-03-08 01:18:43,632 - INFO - Email alerts are disabled in configuration
+2026-03-08 01:22:20,063 - INFO - Email alerts are disabled in configuration
+2026-03-08 01:23:46,164 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:12:55,239 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:26:00,625 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:36:08,679 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:40:09,128 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:47:09,267 - INFO - Email alerts are disabled in configuration
+2026-03-08 04:48:36,505 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:07:29,687 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:08:15,626 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:10:27,269 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:16:33,421 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:29:23,635 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:37:25,862 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:42:58,806 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:43:43,505 - INFO - Email alerts are disabled in configuration
+2026-03-08 05:51:32,526 - INFO - Email alerts are disabled in configuration
+2026-03-08 06:11:54,857 - INFO - Email alerts are disabled in configuration
+2026-03-08 06:21:16,897 - INFO - Email alerts are disabled in configuration
+2026-03-13 18:01:11,950 - INFO - Email alerts are disabled in configuration
+2026-03-13 18:02:28,051 - INFO - Email alerts are disabled in configuration
+2026-03-14 21:45:04,328 - INFO - Email alerts are disabled in configuration
+2026-03-14 22:47:07,000 - INFO - Email alerts are disabled in configuration
+2026-03-14 22:57:31,028 - INFO - Email alerts are disabled in configuration
+2026-03-14 23:13:41,288 - INFO - Email alerts are disabled in configuration
+2026-03-14 23:24:19,461 - INFO - Email alerts are disabled in configuration
+2026-03-14 23:31:20,557 - INFO - Email alerts are disabled in configuration
+2026-03-15 00:27:27,137 - INFO - Email alerts are disabled in configuration
+2026-03-16 00:01:08,645 - INFO - Email alerts are disabled in configuration
+2026-03-16 20:43:21,487 - INFO - Email alerts are disabled in configuration
+2026-03-19 09:22:00,390 - INFO - Email alerts are disabled in configuration
+2026-03-19 09:28:47,044 - INFO - Email alerts are disabled in configuration
+2026-03-19 09:42:57,318 - INFO - Email alerts are disabled in configuration
+2026-03-19 09:57:27,056 - INFO - Email alerts are disabled in configuration
