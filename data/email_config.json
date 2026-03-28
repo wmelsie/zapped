@@ -3,10 +3,14 @@
     "smtp_server": "smtp.gmail.com",
     "smtp_port": 587,
     "use_tls": true,
-    "username": "your_email@gmail.com",
-    "password": "your_app_password",
-    "sender_email": "your_email@gmail.com",
-    "receiver_emails": ["your_email@gmail.com"],
-    "alert_levels": ["critical", "high", "medium"],
-    "daily_report_time": "18:00"
+    "use_ssl": false,
+    "username": "mianoelsiewanja@gmail.com",
+    "password": "sopp fial lesj yjiw",
+    "sender_email": "mianoelsiewanja@gmail.com",
+    "receiver_emails": ["mianoelsiewanja@gmail.com"],
+    "alert_levels": ["critical", "high", "medium", "low", "test"],
+    "daily_report_time": "18:00",
+    "send_interval": 300,
+    "max_retries": 3,
+    "timeout": 30
 }

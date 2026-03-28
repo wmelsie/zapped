@@ -53,3 +53,27 @@
 2026-03-19 09:28:47,044 - INFO - Email alerts are disabled in configuration
 2026-03-19 09:42:57,318 - INFO - Email alerts are disabled in configuration
 2026-03-19 09:57:27,056 - INFO - Email alerts are disabled in configuration
+2026-03-25 10:22:24,359 - INFO - Email alerts are disabled in configuration
+2026-03-28 13:08:14,328 - INFO - Email alerts are disabled in configuration
+2026-03-28 13:27:10,813 - INFO - Email configuration validated successfully
+2026-03-28 13:29:03,951 - INFO - Alert queued for sending: ZAPPED Test Alert [test]
+2026-03-28 13:29:08,556 - INFO - Email sent successfully: ZAPPED Test Alert
+2026-03-28 13:39:54,812 - INFO - Email configuration validated successfully
+2026-03-28 13:47:23,925 - ERROR - Email send failed: 'EmailAlertSystem' object has no attribute '_create_daily_report_template'
+2026-03-28 13:47:23,926 - INFO - Alert queued for sending: Daily Security Report - 2026-03-28 [medium]
+2026-03-28 13:47:23,928 - WARNING - Email send failed (attempt 1)
+2026-03-28 13:47:23,933 - INFO - Retrying in 5 seconds...
+2026-03-28 13:47:28,934 - ERROR - Email send failed: 'EmailAlertSystem' object has no attribute '_create_daily_report_template'
+2026-03-28 13:47:29,009 - WARNING - Email send failed (attempt 2)
+2026-03-28 13:47:29,010 - INFO - Retrying in 10 seconds...
+2026-03-28 13:47:39,011 - ERROR - Email send failed: 'EmailAlertSystem' object has no attribute '_create_daily_report_template'
+2026-03-28 13:47:43,205 - WARNING - Email send failed (attempt 3)
+2026-03-28 13:47:43,205 - ERROR - Failed to send email after 3 attempts
+2026-03-28 13:57:39,328 - INFO - Email configuration validated successfully
+2026-03-28 14:00:59,261 - INFO - Alert queued for sending: Daily Security Report - 2026-03-28 [medium]
+2026-03-28 14:01:02,712 - INFO - Email sent successfully: Daily Security Report - 2026-03-28
+2026-03-28 14:02:28,867 - INFO - Email configuration validated successfully
+2026-03-28 14:26:54,890 - INFO - Email configuration validated successfully
+2026-03-28 14:30:40,072 - INFO - Email configuration validated successfully
+2026-03-28 14:47:01,530 - INFO - Email configuration validated successfully
+2026-03-28 14:49:40,028 - INFO - Email configuration validated successfully

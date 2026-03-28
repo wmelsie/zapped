@@ -1,0 +1,32 @@
+============================================================
+ZAPPED SECURITY MONITOR - SUMMARY REPORT
+============================================================
+Generated: 2026-03-28 14:49:04
+Date Range: today
+
+SYSTEM INFORMATION
+----------------------------------------
+Computer: DESKTOP-JQAC06J
+User: admin
+Python: 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]
+
+MONITORING STATISTICS
+----------------------------------------
+Files Created: 1
+Files Modified: 0
+Files Deleted: 11
+Files Renamed: 1
+Total File Events: 13
+
+THREAT DETECTION
+----------------------------------------
+Total Threats: 0
+Malware Scans: 0
+Network Alerts: 0
+Process Alerts: 0
+Registry Changes: 0
+
+KEYLOGGER STATISTICS
+----------------------------------------
+Total Keystrokes: 0
+Active Window: Unknown

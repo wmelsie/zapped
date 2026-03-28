@@ -124,6 +124,72 @@ from typing import Dict, List, Set
 import traceback
 
 
+class StatisticsManager:
+    """Manages persistent statistics across all users"""
+
+    def __init__(self, stats_file="data/statistics.json"):
+        self.stats_file = stats_file
+        self.stats = self._load_stats()
+
+    def _load_stats(self):
+        """Load statistics from file"""
+        os.makedirs("data", exist_ok=True)
+        if os.path.exists(self.stats_file):
+            try:
+                with open(self.stats_file, 'r') as f:
+                    return json.load(f)
+            except:
+                pass
+        return self._get_default_stats()
+
+    def _get_default_stats(self):
+        """Return default statistics"""
+        return {
+            'threat_count': 0,
+            'files_created': 0,
+            'files_modified': 0,
+            'files_deleted': 0,
+            'files_renamed': 0,
+            'malware_scans_completed': 0,
+            'network_alerts': 0,
+            'process_alerts': 0,
+            'registry_changes': 0,
+            'last_updated': datetime.now().isoformat()
+        }
+
+    def save_stats(self):
+        """Save statistics to file"""
+        self.stats['last_updated'] = datetime.now().isoformat()
+        try:
+            with open(self.stats_file, 'w') as f:
+                json.dump(self.stats, f, indent=2)
+            return True
+        except Exception as e:
+            print(f"Error saving stats: {e}")
+            return False
+
+    def increment(self, key, amount=1):
+        """Increment a statistic"""
+        if key in self.stats:
+            self.stats[key] += amount
+        else:
+            self.stats[key] = amount
+        self.save_stats()
+
+    def set(self, key, value):
+        """Set a statistic"""
+        self.stats[key] = value
+        self.save_stats()
+
+    def get_all(self):
+        """Get all statistics"""
+        return self.stats.copy()
+
+    def get(self, key):
+        """Get a specific statistic"""
+        return self.stats.get(key, 0)
+
+
 # ========== ORIGINAL HELPER CLASSES ==========
 class KeyLogger:
     def __init__(self, app):
@@ -276,33 +342,6 @@ class EnhancedThreatDetector:
 
             check_send_time()
 
-    def send_email_report_now(self):
-        """Send email report immediately"""
-        if hasattr(self, 'email_system') and self.email_system:
-            report_data = {
-                'threat_count': self.threat_count,
-                'network_alerts': self.network_alerts,
-                'process_alerts': self.process_alerts,
-                'files_created': self.files_created,
-                'files_modified': self.files_modified,
-                'files_deleted': self.files_deleted,
-                'files_renamed': self.files_renamed,
-                'suspicious_connections': self.network_monitor.get_connection_stats().get('suspicious_count',
-                                                                                          0) if self.network_monitor else 0,
-                'unique_ips': self.network_monitor.get_connection_stats().get('unique_ips',
-                                                                              0) if self.network_monitor else 0,
-                'cpu_usage': self.process_monitor.get_system_stats().get('cpu_usage', 0) if self.process_monitor else 0,
-                'memory_usage': self.process_monitor.get_system_stats().get('memory_usage',
-                                                                            0) if self.process_monitor else 0,
-                'process_count': self.process_monitor.get_system_stats().get('process_count',
-                                                                             0) if self.process_monitor else 0
-            }
-
-            success = self.email_system.send_daily_report(report_data)
-            if success:
-                self.add_monitoring_log("✅ Daily report sent via email")
-            else:
-                self.add_monitoring_log("❌ Failed to send email report")
 
     def _initialize_detector(self):
         """Lazy initialization of malware detector"""
@@ -468,10 +507,14 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                 message = f"📁 [{timestamp}] Folder CREATED: {event.src_path}"
                 alert = f"📁 New folder: {os.path.basename(event.src_path)}"
                 self.app.files_created += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_created', self.app.files_created)
             else:
                 message = f"📄 [{timestamp}] File CREATED: {event.src_path}"
                 alert = f"📄 New file: {os.path.basename(event.src_path)}"
                 self.app.files_created += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_created', self.app.files_created)
 
                 # Analyze the file immediately
                 self.analyze_new_file(event.src_path)
@@ -504,9 +547,10 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                     alert = f"🚨 THREAT DETECTED: {os.path.basename(file_path)} - {threat}"
                     self.app.add_alert(alert, "threat")
                     self.app.threat_count += 1
+                    # Save to persistent statistics
+                    self.app.stats_manager.set('threat_count', self.app.threat_count)
                     self.app.update_stats()  # Original update
-                    self.app.update_stats_display()  # <-- ADD THIS LINE HERE
-                    # Also update the main app's stats display
+                    self.app.update_stats_display()  # Update display
 
             # Download tracking for files in Downloads folder
             if "download" in file_path.lower():
@@ -520,7 +564,6 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                 malware_result = "Clean"
                 if threats:
                     malware_result = "Suspicious"
-                    # Already added threat above
 
                 self.app.download_tracker.track_download(file_path, download_source, threat_level, malware_result)
                 alert = f"📥 Download detected: {os.path.basename(file_path)} | Source: {download_source} | Risk: {threat_level}"
@@ -571,12 +614,18 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                     size_change = current_size - old_size
                     change_type = f"size changed ({old_size} → {current_size}, Δ{size_change:+} bytes)"
                     self.app.files_modified += 1
+                    # Save to persistent statistics
+                    self.app.stats_manager.set('files_modified', self.app.files_modified)
                 elif current_modified != old_modified:
                     change_type = "metadata modified"
                     self.app.files_modified += 1
+                    # Save to persistent statistics
+                    self.app.stats_manager.set('files_modified', self.app.files_modified)
                 else:
                     change_type = "modified"
                     self.app.files_modified += 1
+                    # Save to persistent statistics
+                    self.app.stats_manager.set('files_modified', self.app.files_modified)
 
                 message = f"📝 [{timestamp}] File MODIFIED: {file_path} | {change_type}"
                 alert = f"📝 Modified: {os.path.basename(file_path)} | {change_type}"
@@ -607,10 +656,14 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                 message = f"🗑️ [{timestamp}] Folder DELETED: {event.src_path}"
                 alert = f"🗑️ Folder deleted: {os.path.basename(event.src_path)}"
                 self.app.files_deleted += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_deleted', self.app.files_deleted)
             else:
                 message = f"🗑️ [{timestamp}] File DELETED: {event.src_path}"
                 alert = f"🗑️ File deleted: {os.path.basename(event.src_path)}"
                 self.app.files_deleted += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_deleted', self.app.files_deleted)
 
                 if event.src_path in self.file_states:
                     del self.file_states[event.src_path]
@@ -635,10 +688,14 @@ class EnhancedFileMonitor(FileSystemEventHandler):
                 message = f"📂 [{timestamp}] Folder RENAMED: {event.src_path} → {event.dest_path}"
                 alert = f"📂 Folder renamed: {os.path.basename(event.src_path)} → {os.path.basename(event.dest_path)}"
                 self.app.files_renamed += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_renamed', self.app.files_renamed)
             else:
                 message = f"📄 [{timestamp}] File RENAMED: {event.src_path} → {event.dest_path}"
                 alert = f"📄 File renamed: {os.path.basename(event.src_path)} → {os.path.basename(event.dest_path)}"
                 self.app.files_renamed += 1
+                # Save to persistent statistics
+                self.app.stats_manager.set('files_renamed', self.app.files_renamed)
 
                 if event.src_path in self.file_states:
                     self.file_states[event.dest_path] = self.file_states[event.src_path]
@@ -731,41 +788,53 @@ class ZappedApp:
         self.root = ctk.CTk()
         self.root.title(f"ZAPPED Security Monitor - {current_user['username'] if current_user else 'No User'}")
 
-        # ===== PERFECT CENTERING (NO separate method needed) =====
-        # Set window size
+        # ===== PERFECT CENTERING =====
         window_width = 1400
         window_height = 900
-
-        # Get screen dimensions
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
-
-        # Calculate center position
         x = (screen_width - window_width) // 2
         y = (screen_height - window_height) // 2
-
-        # Set geometry with position
         self.root.geometry(f'{window_width}x{window_height}+{x}+{y}')
-        # =========================================================
+        # =============================
 
         # Store current user
         self.current_user = current_user
 
         # Colors for dark red/white theme
         self.colors = {
-            'primary': '#8B0000',  # Dark Red
-            'secondary': '#660000',  # Darker Red
-            'accent': '#B22222',  # Firebrick Red
-            'light': '#ffffff',  # White
-            'dark': '#1a0000',  # Very Dark Red
-            'gray': '#2a2a2a',  # Dark Gray
-            'text': '#ffffff',  # White Text
-            'text_dark': '#333333',  # Dark Text
-            'success': '#28a745',  # Green
-            'warning': '#ffc107',  # Yellow
-            'danger': '#dc3545',  # Red
-            'info': '#17a2b8'  # Blue
+            'primary': '#8B0000',
+            'secondary': '#660000',
+            'accent': '#B22222',
+            'light': '#ffffff',
+            'dark': '#1a0000',
+            'gray': '#2a2a2a',
+            'text': '#ffffff',
+            'text_dark': '#333333',
+            'success': '#28a745',
+            'warning': '#ffc107',
+            'danger': '#dc3545',
+            'info': '#17a2b8'
         }
+
+        # ===== STATISTICS MANAGER =====
+        self.stats_manager = StatisticsManager()
+
+        # Load saved statistics
+        saved_stats = self.stats_manager.get_all()
+        self.threat_count = saved_stats.get('threat_count', 0)
+        self.files_created = saved_stats.get('files_created', 0)
+        self.files_modified = saved_stats.get('files_modified', 0)
+        self.files_deleted = saved_stats.get('files_deleted', 0)
+        self.files_renamed = saved_stats.get('files_renamed', 0)
+        self.malware_scans_completed = saved_stats.get('malware_scans_completed', 0)
+        self.network_alerts = saved_stats.get('network_alerts', 0)
+        self.process_alerts = saved_stats.get('process_alerts', 0)
+        self.registry_changes = saved_stats.get('registry_changes', 0)
+
+        # ADD DEBUG PRINT TO CONFIRM
+        print(f"📊 Loaded statistics - Files Deleted: {self.files_deleted}, Threats: {self.threat_count}")
+        # ============================================
 
         # Initialize components
         self.download_tracker = DownloadTracker(self)
@@ -794,16 +863,7 @@ class ZappedApp:
                 print(f"⚠️ Could not initialize ThreatDetector: {e}")
                 self.threat_detector = None
 
-        # Statistics tracking
-        self.threat_count = 0
-        self.files_created = 0
-        self.files_modified = 0
-        self.files_deleted = 0
-        self.files_renamed = 0
-        self.malware_scans_completed = 0
-        self.network_alerts = 0
-        self.process_alerts = 0
-        self.registry_changes = 0
+        # NO MORE ZERO ASSIGNMENTS HERE!
 
         self.is_monitoring = False
         self.observer = None
@@ -831,9 +891,6 @@ class ZappedApp:
 
         # Setup UI
         self.setup_ui()
-
-        # Setup email scheduler
-        #self.setup_email_scheduler()
 
     def _create_minimal_network_monitor(self):
         """Create a minimal NetworkMonitor when import fails"""
@@ -2869,7 +2926,7 @@ class ZappedApp:
             # Try to import EmailAlertSystem
             try:
                 from alerts.email_alert import EmailAlertSystem
-                self.email_system = EmailAlertSystem()
+                self.email_system = EmailAlertSystem("data/email_config.json")
                 email_available = True
             except ImportError as e:
                 print(f"Email alert system not available: {e}")
@@ -3544,9 +3601,26 @@ Recent Alerts:"""
 
     def test_email_connection(self):
         """Test email connection"""
-        if hasattr(self, 'email_system') and self.email_system:
-            success, message = self.email_system.test_connection()
-            self.add_monitoring_log(f"Email test: {'✅' if success else '❌'} {message}")
+        # Check if config file exists
+        if not os.path.exists("data/email_config.json"):
+            self.add_monitoring_log("❌ Email config file not found: data/email_config.json")
+            self.add_monitoring_log("   Create this file with your SMTP settings")
+            return
+
+        if not hasattr(self, 'email_system') or not self.email_system:
+            self.add_monitoring_log("❌ Email system not available")
+            self.add_monitoring_log("   Try restarting ZAPPED after creating config file")
+            return
+
+        self.add_monitoring_log("📧 Testing email connection...")
+        self.add_monitoring_log(f"   Config file: data/email_config.json")
+        self.add_monitoring_log(f"   Email enabled: {self.email_system.is_enabled}")
+
+        success, message = self.email_system.test_connection()
+        if success:
+            self.add_monitoring_log(f"✅ Email test SUCCESS: {message}")
+        else:
+            self.add_monitoring_log(f"❌ Email test FAILED: {message}")
 
     def send_test_email_alert(self):
         """Send test email alert"""
@@ -3560,6 +3634,38 @@ Recent Alerts:"""
                 'test'
             )
             self.add_monitoring_log(f"Test alert: {'✅ Sent' if success else '❌ Failed'}")
+
+    def send_email_report_now(self):
+        """Send email report immediately"""
+        if hasattr(self, 'email_system') and self.email_system:
+            # Get current statistics
+            report_data = {
+                'threat_count': self.threat_count,
+                'network_alerts': self.network_alerts,
+                'process_alerts': self.process_alerts,
+                'files_created': self.files_created,
+                'files_modified': self.files_modified,
+                'files_deleted': self.files_deleted,
+                'files_renamed': self.files_renamed,
+                'suspicious_connections': self.network_monitor.get_connection_stats().get('suspicious_count',
+                                                                                          0) if self.network_monitor else 0,
+                'unique_ips': self.network_monitor.get_connection_stats().get('unique_ips',
+                                                                              0) if self.network_monitor else 0,
+                'cpu_usage': self.process_monitor.get_system_stats().get('cpu_usage', 0) if self.process_monitor else 0,
+                'memory_usage': self.process_monitor.get_system_stats().get('memory_usage',
+                                                                            0) if self.process_monitor else 0,
+                'process_count': self.process_monitor.get_system_stats().get('process_count',
+                                                                             0) if self.process_monitor else 0
+            }
+
+            # Send the report
+            success = self.email_system.send_daily_report(report_data)
+            if success:
+                self.add_monitoring_log("✅ Daily report sent via email")
+            else:
+                self.add_monitoring_log("❌ Failed to send email report")
+        else:
+            self.add_monitoring_log("❌ Email system not available")
 
     def quick_malware_scan(self, target_type):
         """Quick malware scan of specific location"""
